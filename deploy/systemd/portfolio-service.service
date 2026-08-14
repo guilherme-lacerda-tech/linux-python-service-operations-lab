@@ -1,0 +1,24 @@
+[Unit]
+Description=Portfolio Python Service Operations Lab
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=appsvc
+Group=appsvc
+WorkingDirectory=/opt/portfolio-service
+EnvironmentFile=/etc/portfolio-service/portfolio-service.env
+ExecStart=/opt/portfolio-service/.venv/bin/python -m linux_python_service_ops_lab
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=20
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/portfolio-service
+
+[Install]
+WantedBy=multi-user.target
